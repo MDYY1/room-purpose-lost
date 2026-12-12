@@ -1,15 +1,13 @@
-#!/usr/bin/env python3
-"""Funniest Error Message for Real Life: writes /output/entry.txt."""
-from pathlib import Path
+"""Funniest Error Message for Real Life: writes the line to /output/entry.txt."""
+import pathlib
 
-LINE = "E_ROOM_PURPOSE_LOST: purpose of entry not recorded; you are now opening the fridge for the third time."
-
-
-def main() -> None:
-    out = Path("/output")
-    out.mkdir(parents=True, exist_ok=True)
-    (out / "entry.txt").write_text(LINE, encoding="utf-8")
+TEXT = "E_ROOM_PURPOSE_LOST: purpose of entry not recorded; you are now opening the fridge for the third time."
 
 
-if __name__ == "__main__":
-    main()
+def write_entry() -> None:
+    target = pathlib.Path("/output")
+    target.mkdir(exist_ok=True, parents=True)
+    (target / "entry.txt").write_text(TEXT, encoding="utf-8")
+
+
+write_entry()
